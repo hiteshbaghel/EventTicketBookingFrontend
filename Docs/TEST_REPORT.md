@@ -1,0 +1,69 @@
+# Frontend Test Report — ETB (Event Ticket Booking System)
+
+- **Generated:** 2026-12-13 (`21:06:55` local run)
+- **Runner:** Vitest `v3.2.7` + React Testing Library (`@testing-library/react`, `@testing-library/user-event`, `jsdom`)
+- **Command:** `npx vitest run --reporter=verbose`
+- **Overall Result:** **PASSED** — **7 / 7 test files**, **21 / 21 tests passed** (`0` failed, `0` skipped)
+- **Total Duration:** `35.76s` (tests execution: `17.26s`, transform: `2.21s`, setup: `15.13s`)
+- **Test Scope:** Unit and component integration tests with mocked `fetch` and `localStorage` validating API contract behavior, form validation, role guards, custom UI controls, and error states.
+
+---
+
+## Summary by Test Suite
+
+| Test File | Suite | Tests | Status |
+| --- | --- | --- | --- |
+| `src/api/client.test.ts` | `apiRequest & client contract` | 5 | Passed |
+| `src/features/auth/AuthPages.test.tsx` | `Auth flow, LoginPage, RegisterPage, and ProtectedRoute` | 5 | Passed |
+| `src/features/home/HomePage.test.tsx` | `HomePage with Header, Footer, and animated Login/Register switcher` | 3 | Passed |
+| `src/features/events/EventsPage.test.tsx` | `EventsPage, EventFilters, and BookTicketModal` | 3 | Passed |
+| `src/features/bookings/MyBookingsPage.test.tsx` | `MyBookingsPage` | 2 | Passed |
+| `src/features/admin/AdminEventsPage.test.tsx` | `AdminEventsPage and EventForm` | 2 | Passed |
+| `src/routes/AppRoutes.test.tsx` | `AppRoutes & Navbar role visibility` | 1 | Passed |
+| **Total** | **7 Files** | **21** | **21 Passed** |
+
+---
+
+## Detailed Case Results
+
+### 1. `src/api/client.test.ts` (5 passed)
+- `attaches Authorization Bearer token and X-Request-Id` — **25ms**
+- `handles 204 No Content without attempting JSON parse` — **5ms**
+- `parses ApiError JSON and invokes unauthorizedHandler on 401 for protected endpoints` — **5ms**
+- `does NOT invoke unauthorizedHandler on 401 from /api/auth/login` — **4ms**
+- `omits empty query parameters in buildEventSearchQuery` — **2ms**
+
+### 2. `src/features/auth/AuthPages.test.tsx` (5 passed)
+- `validates login fields and displays 401 ApiError without clearing inputs` — **1775ms**
+- `logs in successfully, persists token & user, and redirects to /events` — **1232ms**
+- `validates registration password length client-side and handles 409 conflict` — **1236ms**
+- `hydrates persisted token via /api/auth/me and blocks USER role from /admin` — **14ms**
+- `clears invalid token when /api/auth/me returns 401 on boot and redirects to /login` — **36ms**
+
+### 3. `src/features/home/HomePage.test.tsx` (3 passed)
+- `renders Header, Footer, Hero, and toggles smoothly between Login and Register tabs` — **1137ms**
+- `submits Login from HomePage and navigates to /events on success` — **1773ms**
+- `shows authenticated welcome actions on HomePage when already signed in` — **331ms**
+
+### 4. `src/features/events/EventsPage.test.tsx` (3 passed)
+- `disables Book button for sold-out and started events, and allows booking whole-number tickets` — **1789ms**
+- `constructs search query omitting empty params and guards minPrice > maxPrice` — **1422ms**
+- `opens custom DateTimePicker popover, picks day & time, and submits from query param` — **733ms**
+
+### 5. `src/features/bookings/MyBookingsPage.test.tsx` (2 passed)
+- `renders bookings, shows Cancel only for CONFIRMED, and updates status on cancel` — **1146ms**
+- `displays 409 error message when cancellation fails after event start` — **195ms**
+
+### 6. `src/features/admin/AdminEventsPage.test.tsx` (2 passed)
+- `creates a new event and handles 409 duplicate eventCode conflict` — **2776ms**
+- `adds seats and surfaces clear 409 message when deleting an event with bookings` — **527ms**
+
+### 7. `src/routes/AppRoutes.test.tsx` (1 passed)
+- `hides Admin nav link for USER role and shows it for ADMIN role` — **1070ms**
+
+---
+
+## TypeScript & Production Build Check
+
+- **Command:** `npm run build` (`tsc -b && vite build`)
+- **Result:** Strict TypeScript check (`tsc -b`) and Vite production bundle (`dist/`) succeeded with 0 errors.
