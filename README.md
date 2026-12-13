@@ -46,7 +46,7 @@ ETB-Frontend/
   Docs/
     08-FRONTEND_API_AND_DESIGN.md
     EXECUTION_PLAN.md
-    TEST_REPORT.md          # Detailed Vitest suite results (21/21 passing)
+    TEST_REPORT.md          # Detailed Vitest suite results (22/22 passing)
     Event Ticket Booking System Incubyte Assessment (1).pdf
   src/
     api/                    # Typed DTOs, fetch wrapper, auth/events/bookings clients
@@ -66,7 +66,7 @@ ETB-Frontend/
 ## Local Setup & Running
 
 ### 1. Backend Prerequisite
-Ensure the **ETB Spring Boot backend** is running locally on `http://localhost:8080` with CORS enabled for `http://localhost:5173` (see [Docs/08-FRONTEND_API_AND_DESIGN.md](./Docs/08-FRONTEND_API_AND_DESIGN.md)).
+By default, the frontend connects to the deployed **ETB Spring Boot backend** at `https://eventticketbooking-4.onrender.com` (or you can point `VITE_API_BASE_URL` to a local instance on `http://localhost:8080` with CORS enabled for `http://localhost:5173`; see [Docs/08-FRONTEND_API_AND_DESIGN.md](./Docs/08-FRONTEND_API_AND_DESIGN.md)).
 
 ### 2. Frontend Setup
 ```bash
@@ -77,7 +77,7 @@ cd EventTicketBookingFrontend
 # 2. Install dependencies (Node.js 20+ and npm 10+ recommended)
 npm install
 
-# 3. Configure environment variables (defaults to http://localhost:8080)
+# 3. Configure environment variables (defaults to https://eventticketbooking-4.onrender.com)
 cp .env.example .env
 
 # 4. Start the Vite development server (http://localhost:5173)
@@ -100,7 +100,7 @@ npm run build
 
 ## Test Report
 
-All **7 test files (21 tests)** pass using Vitest + React Testing Library. See the full breakdown in [Docs/TEST_REPORT.md](./Docs/TEST_REPORT.md).
+All **7 test files (22 tests)** pass using Vitest + React Testing Library. See the full breakdown in [Docs/TEST_REPORT.md](./Docs/TEST_REPORT.md).
 
 ---
 

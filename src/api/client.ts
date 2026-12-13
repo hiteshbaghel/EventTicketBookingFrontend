@@ -17,7 +17,11 @@ export class ApiRequestError extends Error {
 
 export function getApiBaseUrl(): string {
   const configured = import.meta.env.VITE_API_BASE_URL as string | undefined;
-  return (configured && configured.trim() ? configured.trim() : 'http://localhost:8080').replace(/\/+$/, '');
+  return (
+    configured && configured.trim()
+      ? configured.trim()
+      : 'https://eventticketbooking-4.onrender.com'
+  ).replace(/\/+$/, '');
 }
 
 let unauthorizedHandler: (() => void) | null = null;

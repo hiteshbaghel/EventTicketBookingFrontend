@@ -3,6 +3,7 @@ import {
   ApiRequestError,
   TOKEN_STORAGE_KEY,
   apiRequest,
+  getApiBaseUrl,
   setUnauthorizedHandler,
 } from './client';
 import { buildEventSearchQuery, deleteEvent } from './events';
@@ -120,5 +121,9 @@ describe('apiRequest & client contract', () => {
     });
 
     expect(qs).toBe('name=rock&category=CONCERT&minPrice=500');
+  });
+
+  it('uses deployed Render backend URL as default base URL without trailing slash', () => {
+    expect(getApiBaseUrl()).toBe('https://eventticketbooking-4.onrender.com');
   });
 });
