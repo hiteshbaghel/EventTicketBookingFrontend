@@ -3,8 +3,10 @@ import {
   CalendarCheck,
   Clapperboard,
   Compass,
+  Globe,
   Home,
   Laptop,
+  Linkedin,
   LogIn,
   Music,
   ShieldCheck,
@@ -224,16 +226,33 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Bottom Copyright Bar */}
-        <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-[#9BBAB0]">
-          <p>© {new Date().getFullYear()} ETB Tickets. All rights reserved.</p>
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] text-[#DCEBE3]">
-              Beige &amp; Forest Edition
-            </span>
-            <span className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] text-[#DCEBE3]">
-              Spring Boot REST API
-            </span>
+        {/* Bottom Copyright & Developer Bar */}
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-[#9BBAB0]">
+          <p>
+            © {new Date().getFullYear()} ETB Tickets · Built by{' '}
+            <span className="font-semibold text-[#FAF7F0]">Hitesh Baghel</span>
+          </p>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <a
+              href="https://www.linkedin.com/in/hiteshbaghel/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-[11px] font-semibold text-[#FAF7F0] transition hover:border-[#C8F35B]/50 hover:bg-[#C8F35B] hover:text-[#063B2F]"
+            >
+              <Linkedin className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>LinkedIn</span>
+              <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+            </a>
+            <a
+              href="https://www.hiteshbaghel.in"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-[11px] font-semibold text-[#FAF7F0] transition hover:border-[#C8F35B]/50 hover:bg-[#C8F35B] hover:text-[#063B2F]"
+            >
+              <Globe className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Portfolio</span>
+              <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+            </a>
           </div>
         </div>
       </div>

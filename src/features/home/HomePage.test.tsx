@@ -26,6 +26,14 @@ describe('HomePage with Header, Footer, and animated Login/Register switcher', (
     // Header & Footer present
     expect(screen.getByRole('banner')).toBeInTheDocument();
     expect(screen.getByRole('contentinfo')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /linkedin/i })).toHaveAttribute(
+      'href',
+      'https://www.linkedin.com/in/hiteshbaghel/',
+    );
+    expect(screen.getByRole('link', { name: /portfolio/i })).toHaveAttribute(
+      'href',
+      'https://www.hiteshbaghel.in',
+    );
 
     // Hero headline & redesigned sections
     expect(screen.getByRole('heading', { name: /book unforgettable live events/i })).toBeInTheDocument();
