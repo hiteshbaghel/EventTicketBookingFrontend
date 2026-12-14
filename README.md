@@ -66,7 +66,7 @@ ETB-Frontend/
 ## Local Setup & Running
 
 ### 1. Backend Prerequisite
-By default, the frontend connects to the deployed **ETB Spring Boot backend** at `https://eventticketbooking-4.onrender.com` (or you can point `VITE_API_BASE_URL` to a local instance on `http://localhost:8080` with CORS enabled for `http://localhost:5173`; see [Docs/08-FRONTEND_API_AND_DESIGN.md](./Docs/08-FRONTEND_API_AND_DESIGN.md)).
+The frontend connects to the deployed **ETB Spring Boot backend** at `https://eventticketbooking-4.onrender.com` (configurable via `VITE_API_BASE_URL` with CORS enabled for your frontend origin; see [Docs/08-FRONTEND_API_AND_DESIGN.md](./Docs/08-FRONTEND_API_AND_DESIGN.md)).
 
 ### 2. Frontend Setup
 ```bash
@@ -80,7 +80,7 @@ npm install
 # 3. Configure environment variables (defaults to https://eventticketbooking-4.onrender.com)
 cp .env.example .env
 
-# 4. Start the Vite development server (http://localhost:5173)
+# 4. Start the Vite development server (port 5173)
 npm run dev
 ```
 

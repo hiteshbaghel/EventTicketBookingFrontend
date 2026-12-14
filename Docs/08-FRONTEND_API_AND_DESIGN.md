@@ -8,7 +8,7 @@ This document is the complete reference for building the standalone **React + Vi
 
 - **Deployed Backend Base URL:** `https://eventticketbooking-4.onrender.com`
 - **Frontend Env Variable:** `VITE_API_BASE_URL` (default `https://eventticketbooking-4.onrender.com`; no trailing slash)
-- **Local Dev Origin (CORS):** Backend allows `ALLOWED_ORIGINS` (default `http://localhost:5173`).
+- **Allowed Origin (CORS):** Backend allows configured `ALLOWED_ORIGINS` for the frontend origin.
   - Allowed CORS methods: `GET`, `POST`, `PUT`, `DELETE`, `OPTIONS`
   - Allowed CORS headers: `Authorization`, `Content-Type`, `X-Request-Id`
   - Exposed CORS response headers: `X-Request-Id`

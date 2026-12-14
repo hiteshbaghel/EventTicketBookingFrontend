@@ -16,7 +16,7 @@ This repository hosts the standalone **React + Vite + Tailwind CSS + TypeScript*
   - `traceStore.ts`: Captures live HTTP request/response traces (headers, payload, status, echoed `X-Request-Id`, latency).
   - `auth.ts`, `events.ts`, `bookings.ts`: Endpoint modules for all 12 backend APIs.
 - **Interactive Frontend API Tester (`src/features/api-tester/ApiTesterPage.tsx`):**
-  - Available immediately on `/` and `/api-tester` (`npm run dev` on `http://localhost:5173`).
+  - Available on `/` and `/api-tester` (`npm run dev` on port `5173`).
   - Allows testing all **12 backend endpoints** individually with editable JSON bodies, path IDs, query params, custom `X-Request-Id`, automatic JWT persistence, and a **1-click E2E Auth & Booking Flow Runner** plus **Live Request & Response Trace Log**.
 
 ---
@@ -27,7 +27,7 @@ This repository hosts the standalone **React + Vite + Tailwind CSS + TypeScript*
 | Rule | Specification |
 | --- | --- |
 | Base URL | `VITE_API_BASE_URL` (default `https://eventticketbooking-4.onrender.com`, no trailing slash) |
-| CORS Origin | `http://localhost:5173` (`GET`, `POST`, `PUT`, `DELETE`, `OPTIONS`) |
+| CORS Origin | Configured `ALLOWED_ORIGINS` (`GET`, `POST`, `PUT`, `DELETE`, `OPTIONS`) |
 | Auth Header | `Authorization: Bearer <jwt-token>` (required on 10/12 endpoints; omitted on `register`/`login`) |
 | Correlation Header | Request: `X-Request-Id` (optional, max 40 chars); Response: always echoes `X-Request-Id` |
 | Timestamps (`Instant`) | ISO-8601 UTC (`"2030-05-01T18:00:00Z"`). Convert `<input type="datetime-local">` via `.toISOString()` |
