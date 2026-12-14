@@ -70,3 +70,17 @@
 
 - **Command:** `npm run build` (`tsc -b && vite build`)
 - **Result:** Strict TypeScript check (`tsc -b`) and Vite production bundle (`dist/`) succeeded with 0 errors.
+
+---
+
+## Verified UI Screenshots
+
+Captured application screens corresponding to the tested flows are stored in [`Screenshot/`](../Screenshot):
+
+| Flow Tested | Screenshot |
+| --- | --- |
+| Landing & Auth Switcher (`/`) | ![Home Page](../Screenshot/Home_Page.png) |
+| Events Dashboard & Custom Picker (`/events`) | ![Events Display](../Screenshot/Events_Display.png) |
+| Ticket Booking Confirmation | ![Booking Confirmation](../Screenshot/Event_Ticket_Booking_Confirmation.png) |
+| My Bookings & Cancellation (`/bookings`) | ![My Bookings](../Screenshot/My_Bookings.png) |
+| Admin Event Management (`/admin`) | ![Create and Update Events](../Screenshot/Create_And_Update_Events_By_Admin.png) |

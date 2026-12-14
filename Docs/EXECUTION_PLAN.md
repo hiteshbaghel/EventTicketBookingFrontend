@@ -121,25 +121,29 @@ sequenceDiagram
     - `src/features/auth/LoginPage.tsx` (`/login`).
     - `src/features/auth/RegisterPage.tsx` (`/register`).
     - `src/components/ProtectedRoute.tsx`, `src/components/Navbar.tsx`, `src/components/ErrorBanner.tsx`, `src/components/StatusBadge.tsx`.
+  - **Screenshots:** [Landing Page](../Screenshot/Landing_Page.png) · [Home Auth Portal](../Screenshot/Home_Page.png) · [Sign In](../Screenshot/Sign_In.png) · [Create Account](../Screenshot/Create_Account.png) · [Footer](../Screenshot/Footer.png)
 
 ### Phase 2 — Events Dashboard & Search Filters
 - **TDD Red -> Green:**
   - Tests: `EventsPage.test.tsx`, `EventFilters.test.tsx` (omits empty params, client validation on `from > to` and `minPrice > maxPrice`, disables **Book** when `seatsAvailable === 0` or `startsAt <= now`, empty state rendering).
   - Implement:
-    - `src/features/events/EventFilters.tsx` (all 7 filters + Reset).
+    - `src/features/events/EventFilters.tsx` (all 7 filters + Reset + custom `DateTimePicker`).
     - `src/features/events/EventsPage.tsx` (`/events` list/grid with formatted local dates and currency).
+  - **Screenshots:** [Events Page](../Screenshot/Events_page.png) · [Events Display](../Screenshot/Events_Display.png)
 
 ### Phase 3 — Ticket Booking Modal & Seat Decrement Flow
 - **TDD Red -> Green:**
   - Tests: `BookTicketModal.test.tsx` (rejects `0`, negative, float `1.5`, or `> seatsAvailable`; displays live `tickets * price`; submits `POST /api/events/{id}/book`; handles `409` `"Not enough seats available"` / `"Cannot book a past or started event"`; updates event list).
   - Implement:
     - `src/features/events/BookTicketModal.tsx`.
+  - **Screenshots:** [Book Event Tickets](../Screenshot/Booking_Event_Tickets.png) · [Booking Confirmation](../Screenshot/Event_Ticket_Booking_Confirmation.png)
 
 ### Phase 4 — My Bookings & Cancellation Flow
 - **TDD Red -> Green:**
   - Tests: `MyBookingsPage.test.tsx` (renders `CONFIRMED` & `CANCELLED` badges, snapshotted `totalPrice`, `cancelledAt`; shows Cancel only for `CONFIRMED`; prevents double-click while pending; handles `409` `"Cannot cancel a booking after the event has started"`).
   - Implement:
     - `src/features/bookings/MyBookingsPage.tsx` (`/bookings`).
+  - **Screenshots:** [My Bookings](../Screenshot/My_Bookings.png)
 
 ### Phase 5 — Admin Console (Create, Edit, Add Seats, Delete)
 - **TDD Red -> Green:**
@@ -147,7 +151,8 @@ sequenceDiagram
   - Implement:
     - `src/features/admin/EventForm.tsx`.
     - `src/features/admin/AdminEventsPage.tsx` (`/admin`).
-    - `src/routes/AppRoutes.tsx` wiring `/login`, `/register`, `/events`, `/bookings`, `/admin`, and `/api-tester` (kept accessible for live API diagnostics).
+    - `src/routes/AppRoutes.tsx` wiring `/`, `/login`, `/register`, `/events`, `/bookings`, `/admin`.
+  - **Screenshots:** [Admin Home Page](../Screenshot/Admin_Home_Page.png) · [Admin Console](../Screenshot/Admin_Console.png) · [Create & Update Events](../Screenshot/Create_And_Update_Events_By_Admin.png)
 
 ### Phase 6 — Live Backend Integration Verification & Assessment Deliverables
 1. **Live Frontend-to-Backend Verification:**
@@ -158,6 +163,6 @@ sequenceDiagram
    - Initialize fresh Git repo (`git init`), commit cleanly in Red → Green → Refactor increments.
    - Include AI co-authorship trailer (`Co-authored-by: ...`) on commits assisted by AI.
 3. **Final Deliverables:**
-   - Comprehensive `README.md` (setup/run instructions for backend & frontend, screenshots, test report summary, and mandatory **"My AI Usage"** section).
+   - Comprehensive `README.md` (setup/run instructions for backend & frontend, embedded screenshots from [`Screenshot/`](../Screenshot), test report summary, and mandatory **"My AI Usage"** section).
    - Export unedited AI chat sessions into `prompts/` at repo root.
    - Generate/verify test suite output (`npm test` + `npm run build`) and create GitHub repo or `git bundle create <your-full-name>.bundle --all`.

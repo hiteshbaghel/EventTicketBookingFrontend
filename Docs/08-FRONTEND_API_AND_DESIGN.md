@@ -386,6 +386,7 @@ frontend/
    - On `200`/`201`, store `token` + user profile (`name`, `email`, `role`) in `localStorage` and `AuthContext`, then navigate to `/events`.
    - On `401`/`409`/`400`, render the backend `ApiError.message` cleanly without clearing form inputs unexpectedly.
    - Calling `GET /api/auth/me` on app boot validates any persisted token; if it returns `401`, clear storage and show `/login`.
+   - **UI Reference:** [Sign In](../Screenshot/Sign_In.png) · [Create Account](../Screenshot/Create_Account.png) · [Home Auth Portal](../Screenshot/Home_Page.png)
 
 2. **Event Dashboard & Search (`/events`):**
    - Protected route (requires login).
@@ -397,6 +398,7 @@ frontend/
    - **Booking input rule:**
      - Enforce whole integers (`step="1"`, `min="1"`, `max={event.seatsAvailable}`, `Number.isInteger(tickets)`).
      - Show live estimated total (`tickets * event.price`), submit `POST /api/events/{id}/book`, refresh events/show success link to `/bookings`.
+   - **UI Reference:** [Events Dashboard](../Screenshot/Events_page.png) · [Events Display](../Screenshot/Events_Display.png) · [Booking Modal](../Screenshot/Booking_Event_Tickets.png) · [Booking Confirmation](../Screenshot/Event_Ticket_Booking_Confirmation.png)
 
 3. **My Bookings (`/bookings`):**
    - Protected route (requires login).
@@ -406,12 +408,14 @@ frontend/
      - Show/enable **Cancel** only when `booking.status === "CONFIRMED"`.
      - Disable button while request is in flight (prevent double-click).
      - On `200`, update row in place or refetch `GET /api/bookings/me`. On `409` (e.g. event already started), display `ApiError.message`.
+   - **UI Reference:** [My Bookings](../Screenshot/My_Bookings.png)
 
 4. **Admin Console (`/admin`):**
    - Protected + role-guarded (`user?.role === "ADMIN"`). Non-admins visiting `/admin` should be redirected to `/events` or shown an unauthorized message, and the Admin nav link should only appear for `ADMIN`.
    - **Create / Edit Event:** Uses `EventRequest` fields (`eventCode`, `name`, `venue`, `category` dropdown, local datetime converted to UTC ISO string for `startsAt`, `price >= 0`, whole integer `seatsAvailable >= 0`). Show `409` `"Event code already exists"` clearly.
    - **Add Seats:** Quick action per event (`POST /api/events/{id}/add-seats` with `{ seats }`, whole integer `>= 1`).
    - **Delete Event:** Confirmation before `DELETE /api/events/{id}`. If `409` is returned (because the event has existing bookings), display a clear message explaining that events with bookings cannot be deleted.
+   - **UI Reference:** [Admin Home](../Screenshot/Admin_Home_Page.png) · [Admin Console](../Screenshot/Admin_Console.png) · [Create & Update Events](../Screenshot/Create_And_Update_Events_By_Admin.png)
 
 5. **Responsive Design & Visual Polish:**
    - Mobile-first Tailwind layout: collapsible/responsive navbar, stacked cards on mobile and clean grid/table views on desktop, clear focus states, loading skeletons/spinners, empty states ("No upcoming events match your filters", "You haven't booked any tickets yet"), and accessible labels (`htmlFor`, `aria-label`, `disabled` attributes).
@@ -440,3 +444,16 @@ Per `docs/06-EXECUTION_PLAN.md`, write failing tests first (Red → Green → Re
 2. **Events & Book button:** Search filter query construction, **Book button disabled** when `seatsAvailable === 0` or `startsAt` is in the past, whole-number ticket validation, booking submission.
 3. **My Bookings & Cancel:** Renders bookings with status badges, Cancel triggers `POST /api/bookings/{id}/cancel` and updates UI to `CANCELLED`, handles `409` errors.
 4. **Admin routes & forms:** Redirects/blocks `USER` role from `/admin`, renders admin link only for `ADMIN`, Create/Edit/Add Seats/Delete flows including `409` delete conflict.
+
+---
+
+### 5.5 Implemented UI Gallery
+
+| View | Preview |
+| --- | --- |
+| Landing & Hero (`/`) | ![Landing Page](../Screenshot/Landing_Page.png) |
+| Sign In (`/login`) | ![Sign In](../Screenshot/Sign_In.png) |
+| Events Dashboard (`/events`) | ![Events Page](../Screenshot/Events_page.png) |
+| Ticket Booking & Confirmation | ![Booking Confirmation](../Screenshot/Event_Ticket_Booking_Confirmation.png) |
+| My Bookings (`/bookings`) | ![My Bookings](../Screenshot/My_Bookings.png) |
+| Admin Console (`/admin`) | ![Admin Console](../Screenshot/Admin_Console.png) |
