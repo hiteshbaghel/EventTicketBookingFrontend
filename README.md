@@ -135,12 +135,38 @@ All **7 test files (22 tests)** pass using Vitest + React Testing Library. See t
 
 ## Application Screenshots
 
-> Capture and place final UI screenshots under `Docs/screenshots/` (or link them below) before final assessment submission:
-> - **Home Page (`/`)** — Mint-Sage hero, featured pass preview, and animated Sign In / Create Account switcher
-> - **Login & Register (`/login`, `/register`)** — Beige & Forest Green asymmetric split layout with `BotanicalPattern`
-> - **Events Dashboard (`/events`)** — Geometric petal cards, quick category pills, and custom `DateTimePicker` filter bar
-> - **My Bookings (`/bookings`)** — Perforated E-PASS ticket stubs with status filter tabs and cancel actions
-> - **Admin Console (`/admin`)** — Role-guarded event CRUD, add seats, and 409 conflict handling
+All screenshots are stored in [`Screenshot/`](./Screenshot):
+
+### Landing, Authentication & Footer
+| Landing Page (`/`) | Home Auth Portal (`/`) |
+| --- | --- |
+| ![Landing Page](./Screenshot/Landing_Page.png) | ![Home Page](./Screenshot/Home_Page.png) |
+
+| Sign In (`/login`) | Create Account (`/register`) |
+| --- | --- |
+| ![Sign In](./Screenshot/Sign_In.png) | ![Create Account](./Screenshot/Create_Account.png) |
+
+| Footer |
+| --- |
+| ![Footer](./Screenshot/Footer.png) |
+
+### Events, Booking & My Bookings
+| Events Dashboard (`/events`) | Events Cards & Display |
+| --- | --- |
+| ![Events Page](./Screenshot/Events_page.png) | ![Events Display](./Screenshot/Events_Display.png) |
+
+| Book Event Tickets Modal | Booking Confirmation |
+| --- | --- |
+| ![Booking Event Tickets](./Screenshot/Booking_Event_Tickets.png) | ![Booking Confirmation](./Screenshot/Event_Ticket_Booking_Confirmation.png) |
+
+| My Bookings (`/bookings`) |
+| --- |
+| ![My Bookings](./Screenshot/My_Bookings.png) |
+
+### Admin Console
+| Admin Home View | Admin Console (`/admin`) | Create & Update Events |
+| --- | --- | --- |
+| ![Admin Home Page](./Screenshot/Admin_Home_Page.png) | ![Admin Console](./Screenshot/Admin_Console.png) | ![Create and Update Events](./Screenshot/Create_And_Update_Events_By_Admin.png) |
 
 ---
 
