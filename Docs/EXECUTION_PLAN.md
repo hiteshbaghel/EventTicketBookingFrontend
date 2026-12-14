@@ -8,6 +8,11 @@
 
 This repository hosts the standalone **React + Vite + Tailwind CSS + TypeScript** frontend for the **Event Ticket Booking System (ETB)** talking to the Spring Boot backend (`https://eventticketbooking-4.onrender.com`, configurable via `VITE_API_BASE_URL`).
 
+> **Source Code Repositories & Cloud Stack**
+> - **Frontend Repository:** [hiteshbaghel/EventTicketBookingFrontend](https://github.com/hiteshbaghel/EventTicketBookingFrontend) — React + Vite + Tailwind CSS + TypeScript (deployed on **Vercel**)
+> - **Backend Repository:** [hiteshbaghel/EventTicketBooking](https://github.com/hiteshbaghel/EventTicketBooking) — Spring Boot REST API (deployed on **Render** at `https://eventticketbooking-4.onrender.com`)
+> - **Database:** **AWS RDS PostgreSQL** connected over the internet with **SSL Required (`sslmode=require`)**
+
 ### Already Scaffolded & Ready to Test
 - **Tooling:** Vite 6, React 19, TypeScript (strict), Tailwind CSS v4, React Router v7, Vitest + React Testing Library + `jsdom`.
 - **API Layer (`src/api/`):**

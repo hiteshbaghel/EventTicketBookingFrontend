@@ -2,6 +2,11 @@
 
 This document is the complete reference for building the standalone **React + Vite + Tailwind** frontend against the Spring Boot backend (`com.hitesh.tickets`). Every endpoint, field name, type, validation rule, enum value, and error shape below is verified directly against the implemented backend code.
 
+> **Repositories & Live API**
+> - **Frontend Repository:** [hiteshbaghel/EventTicketBookingFrontend](https://github.com/hiteshbaghel/EventTicketBookingFrontend)
+> - **Backend Repository:** [hiteshbaghel/EventTicketBooking](https://github.com/hiteshbaghel/EventTicketBooking)
+> - **Deployed Backend URL:** `https://eventticketbooking-4.onrender.com`
+
 ---
 
 ## 1. Base Setup & Conventions

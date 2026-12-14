@@ -2,6 +2,35 @@
 
 A modern, responsive **React + Vite + Tailwind CSS v4 + TypeScript** single-page application (SPA) for the **Event Ticket Booking System (ETB)**, built with Test-Driven Development (TDD) against the Spring Boot REST API contract in [Docs/08-FRONTEND_API_AND_DESIGN.md](./Docs/08-FRONTEND_API_AND_DESIGN.md).
 
+> **Source Code Repositories & Live API**
+> - **Frontend Repository:** [hiteshbaghel/EventTicketBookingFrontend](https://github.com/hiteshbaghel/EventTicketBookingFrontend)
+> - **Backend Repository:** [hiteshbaghel/EventTicketBooking](https://github.com/hiteshbaghel/EventTicketBooking)
+> - **Deployed Backend API:** `https://eventticketbooking-4.onrender.com`
+
+---
+
+## Cloud Architecture & Tech Stack
+
+This project is architected as a decoupled, multi-cloud full-stack system with end-to-end encrypted transport across every tier:
+
+| Layer | Technology Stack | Cloud Hosting | Security & Connectivity |
+| --- | --- | --- | --- |
+| **Frontend (SPA)** | React 19, Vite 6, TypeScript, Tailwind CSS v4, React Router v7, Vitest & RTL | **Vercel** | Served over HTTPS; communicates with backend via `VITE_API_BASE_URL` with CORS + `Authorization: Bearer <jwt>` + `X-Request-Id` tracing |
+| **Backend (REST API)** | Java, Spring Boot (`com.hitesh.tickets`), Spring Security, JWT | **Render** (`https://eventticketbooking-4.onrender.com`) | HTTPS endpoints, stateless JWT authentication, `USER` / `ADMIN` RBAC, strict input validation, and uniform `ApiError` responses |
+| **Database** | PostgreSQL | **AWS RDS (PostgreSQL)** | Encrypted data sharing over the internet using **AWS RDS SSL Required (`sslmode=require`)** |
+
+```mermaid
+flowchart LR
+    U["User Browser"] -->|"HTTPS"| FE["Frontend SPA (Vercel — React + Vite + Tailwind)"]
+    FE -->|"HTTPS + JWT Bearer + CORS"| BE["Backend REST API (Render — Spring Boot)"]
+    BE -->|"TLS / SSL Required (sslmode=require)"| DB[("Cloud Database (AWS RDS PostgreSQL)")]
+```
+
+### Security Highlights
+- **End-to-End Encrypted Transport:** HTTPS between Vercel and Render, and mandatory **SSL/TLS (`sslmode=require`)** between Render and **AWS RDS PostgreSQL** for secure data transfer over the public internet.
+- **Stateless Auth & RBAC:** JWT tokens validate identity on protected routes (`/api/auth/me`, events, bookings), with strict `ADMIN`-only guards for event management and owner-only enforcement for booking cancellations.
+- **Request Correlation:** Every frontend request includes an `X-Request-Id` header echoed by the Spring Boot backend for end-to-end traceability.
+
 ---
 
 ## Project Overview
@@ -66,7 +95,7 @@ ETB-Frontend/
 ## Local Setup & Running
 
 ### 1. Backend Prerequisite
-The frontend connects to the deployed **ETB Spring Boot backend** at `https://eventticketbooking-4.onrender.com` (configurable via `VITE_API_BASE_URL` with CORS enabled for your frontend origin; see [Docs/08-FRONTEND_API_AND_DESIGN.md](./Docs/08-FRONTEND_API_AND_DESIGN.md)).
+The frontend connects to the deployed **ETB Spring Boot backend** ([hiteshbaghel/EventTicketBooking](https://github.com/hiteshbaghel/EventTicketBooking)) at `https://eventticketbooking-4.onrender.com` (configurable via `VITE_API_BASE_URL` with CORS enabled for your frontend origin; see [Docs/08-FRONTEND_API_AND_DESIGN.md](./Docs/08-FRONTEND_API_AND_DESIGN.md)).
 
 ### 2. Frontend Setup
 ```bash

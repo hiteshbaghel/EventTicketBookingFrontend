@@ -1,5 +1,7 @@
 # Frontend Test Report — ETB (Event Ticket Booking System)
 
+- **Frontend Repository:** [hiteshbaghel/EventTicketBookingFrontend](https://github.com/hiteshbaghel/EventTicketBookingFrontend)
+- **Backend Repository:** [hiteshbaghel/EventTicketBooking](https://github.com/hiteshbaghel/EventTicketBooking)
 - **Generated:** 2026-12-13 (`21:06:55` local run)
 - **Runner:** Vitest `v3.2.7` + React Testing Library (`@testing-library/react`, `@testing-library/user-event`, `jsdom`)
 - **Command:** `npx vitest run --reporter=verbose`
