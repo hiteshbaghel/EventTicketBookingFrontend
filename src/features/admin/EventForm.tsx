@@ -192,7 +192,7 @@ export function EventForm({ initialEvent, onSubmit, onClose }: EventFormProps) {
             value={startsAtLocal}
             onChange={setStartsAtLocal}
             placeholder="Pick event date & time"
-            placement="up"
+            placement="center"
           />
 
           <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
