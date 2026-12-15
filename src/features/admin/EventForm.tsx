@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { X } from 'lucide-react';
 import { ApiRequestError } from '../../api/client';
 import type { EventCategory, EventRequest, EventResponse } from '../../api/types';
+import { DateTimePicker } from '../../components/DateTimePicker';
 import { ErrorBanner } from '../../components/ErrorBanner';
 import { fromDateTimeLocalValue, toDateTimeLocalValue } from '../../utils/format';
 
@@ -92,23 +93,26 @@ export function EventForm({ initialEvent, onSubmit, onClose }: EventFormProps) {
     }
   }
 
+  const inputClass =
+    'w-full rounded-2xl border border-[#DDD5C7] bg-white px-3.5 py-2.5 text-sm text-[#102A22] placeholder:text-[#8E9B95] transition focus:border-[#063B2F] focus:outline-none focus:ring-4 focus:ring-[#063B2F]/10';
+
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#063B2F]/55 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#063B2F]/55 p-4 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="event-form-title"
     >
-      <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-[28px] border border-[#DDD5C7] bg-[#FCFBF8] p-6 shadow-2xl">
-        <div className="flex items-center justify-between border-b border-[#EAE3D5] pb-3">
-          <h2 id="event-form-title" className="font-editorial text-xl font-semibold text-[#063B2F]">
+      <div className="my-auto w-full max-w-lg rounded-[28px] border border-[#DDD5C7] bg-[#FCFBF8] p-6 shadow-2xl">
+        <div className="flex items-center justify-between border-b border-[#EAE3D5] pb-3.5">
+          <h2 id="event-form-title" className="font-editorial text-2xl font-semibold text-[#063B2F]">
             {initialEvent ? `Edit Event — ${initialEvent.eventCode}` : 'Create New Event'}
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close event form"
-            className="rounded-full p-1.5 text-[#5A7269] hover:bg-[#F4EFE6] hover:text-[#063B2F]"
+            className="rounded-full p-1.5 text-[#5A7269] transition hover:bg-[#F4EFE6] hover:text-[#063B2F]"
           >
             <X className="h-5 w-5" />
           </button>
@@ -117,9 +121,9 @@ export function EventForm({ initialEvent, onSubmit, onClose }: EventFormProps) {
         <form onSubmit={handleSubmit} className="mt-4 space-y-4" noValidate>
           <ErrorBanner message={error?.message} requestId={error?.requestId} />
 
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
             <div>
-              <label htmlFor="event-code" className="mb-1 block text-xs font-medium text-slate-700">
+              <label htmlFor="event-code" className="mb-1.5 block text-xs font-semibold text-[#1E4438]">
                 Event Code
               </label>
               <input
@@ -129,19 +133,19 @@ export function EventForm({ initialEvent, onSubmit, onClose }: EventFormProps) {
                 value={eventCode}
                 onChange={(e) => setEventCode(e.target.value)}
                 placeholder="ROCK-2030"
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm uppercase focus:border-indigo-500 focus:outline-none"
+                className={`${inputClass} uppercase`}
               />
             </div>
 
             <div>
-              <label htmlFor="event-category" className="mb-1 block text-xs font-medium text-slate-700">
+              <label htmlFor="event-category" className="mb-1.5 block text-xs font-semibold text-[#1E4438]">
                 Category
               </label>
               <select
                 id="event-category"
                 value={category}
                 onChange={(e) => setCategory(e.target.value as EventCategory)}
-                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                className={inputClass}
               >
                 {CATEGORIES.map((cat) => (
                   <option key={cat} value={cat}>
@@ -153,7 +157,7 @@ export function EventForm({ initialEvent, onSubmit, onClose }: EventFormProps) {
           </div>
 
           <div>
-            <label htmlFor="event-name" className="mb-1 block text-xs font-medium text-slate-700">
+            <label htmlFor="event-name" className="mb-1.5 block text-xs font-semibold text-[#1E4438]">
               Event Name
             </label>
             <input
@@ -163,12 +167,12 @@ export function EventForm({ initialEvent, onSubmit, onClose }: EventFormProps) {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Rock Night Live"
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+              className={inputClass}
             />
           </div>
 
           <div>
-            <label htmlFor="event-venue" className="mb-1 block text-xs font-medium text-slate-700">
+            <label htmlFor="event-venue" className="mb-1.5 block text-xs font-semibold text-[#1E4438]">
               Venue
             </label>
             <input
@@ -178,26 +182,22 @@ export function EventForm({ initialEvent, onSubmit, onClose }: EventFormProps) {
               value={venue}
               onChange={(e) => setVenue(e.target.value)}
               placeholder="Mumbai Arena"
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+              className={inputClass}
             />
           </div>
 
-          <div>
-            <label htmlFor="event-starts-at" className="mb-1 block text-xs font-medium text-slate-700">
-              Starts At (Local Time)
-            </label>
-            <input
-              id="event-starts-at"
-              type="datetime-local"
-              value={startsAtLocal}
-              onChange={(e) => setStartsAtLocal(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
-            />
-          </div>
+          <DateTimePicker
+            id="event-starts-at"
+            label="Starts At (Local Time)"
+            value={startsAtLocal}
+            onChange={setStartsAtLocal}
+            placeholder="Pick event date & time"
+            placement="up"
+          />
 
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
             <div>
-              <label htmlFor="event-price" className="mb-1 block text-xs font-medium text-slate-700">
+              <label htmlFor="event-price" className="mb-1.5 block text-xs font-semibold text-[#1E4438]">
                 Ticket Price
               </label>
               <input
@@ -207,12 +207,12 @@ export function EventForm({ initialEvent, onSubmit, onClose }: EventFormProps) {
                 step="0.01"
                 value={priceInput}
                 onChange={(e) => setPriceInput(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                className={inputClass}
               />
             </div>
 
             <div>
-              <label htmlFor="event-seats" className="mb-1 block text-xs font-medium text-slate-700">
+              <label htmlFor="event-seats" className="mb-1.5 block text-xs font-semibold text-[#1E4438]">
                 Seats Available
               </label>
               <input
@@ -222,23 +222,23 @@ export function EventForm({ initialEvent, onSubmit, onClose }: EventFormProps) {
                 step="1"
                 value={seatsInput}
                 onChange={(e) => setSeatsInput(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                className={inputClass}
               />
             </div>
           </div>
 
-          <div className="flex items-center justify-end gap-2 border-t border-[#EAE3D5] pt-4">
+          <div className="flex items-center justify-end gap-2.5 border-t border-[#EAE3D5] pt-4">
             <button
               type="button"
               onClick={onClose}
-              className="rounded-full border border-[#DDD5C7] bg-white px-4 py-2 text-xs font-semibold text-[#063B2F] hover:bg-[#F4EFE6]"
+              className="rounded-full border border-[#DDD5C7] bg-white px-4 py-2 text-xs font-semibold text-[#063B2F] transition hover:bg-[#F4EFE6]"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={submitting}
-              className="rounded-full bg-[#063B2F] px-5 py-2 text-xs font-semibold text-white shadow-sm hover:bg-[#084D3E] disabled:opacity-60"
+              className="rounded-full bg-[#063B2F] px-5 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-[#084D3E] disabled:opacity-60"
             >
               {submitting ? 'Saving...' : 'Save Event'}
             </button>

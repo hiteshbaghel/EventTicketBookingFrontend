@@ -78,7 +78,12 @@ describe('AdminEventsPage and EventForm', () => {
     await user.type(screen.getByLabelText(/event name/i), 'AI Conf');
     await user.type(screen.getByLabelText(/venue/i), 'Pune Expo');
     await user.selectOptions(screen.getByLabelText(/category/i), 'CONFERENCE');
-    await user.type(screen.getByLabelText(/starts at/i), '2030-09-10T10:00');
+    await user.click(screen.getByRole('button', { name: /starts at/i }));
+    await user.selectOptions(screen.getByLabelText(/starts at \(local time\) year/i), '2030');
+    await user.selectOptions(screen.getByLabelText(/starts at \(local time\) month/i), '8');
+    await user.click(screen.getByRole('button', { name: '10' }));
+    await user.click(screen.getByRole('button', { name: '9:00 AM' }));
+    await user.click(screen.getByRole('button', { name: /done/i }));
     await user.clear(screen.getByLabelText(/price/i));
     await user.type(screen.getByLabelText(/price/i), '2000');
     await user.clear(screen.getByLabelText(/seats available/i));

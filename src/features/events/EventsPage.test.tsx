@@ -206,7 +206,7 @@ describe('EventsPage, EventFilters, and BookTicketModal', () => {
 
     await user.click(screen.getByRole('button', { name: /from date & time/i }));
     await user.click(screen.getByRole('button', { name: '15' }));
-    await user.click(screen.getByRole('button', { name: '18:00' }));
+    await user.click(screen.getByRole('button', { name: '6:00 PM' }));
     await user.click(screen.getByRole('button', { name: /done/i }));
 
     await user.click(screen.getByRole('button', { name: /search/i }));

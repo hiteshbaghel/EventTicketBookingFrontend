@@ -14,10 +14,31 @@ interface DateTimePickerProps {
   value: string; // Local ISO-like string "YYYY-MM-DDTHH:mm" or ""
   onChange: (next: string) => void;
   placeholder?: string;
+  placement?: 'down' | 'up';
 }
 
 const WEEKDAYS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
-const QUICK_TIMES = ['09:00', '12:00', '18:00', '20:00'];
+const MONTHS = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+];
+const QUICK_TIMES: Array<{ label: string; hour24: number; minute: number }> = [
+  { label: '9:00 AM', hour24: 9, minute: 0 },
+  { label: '2:00 PM', hour24: 14, minute: 0 },
+  { label: '6:00 PM', hour24: 18, minute: 0 },
+  { label: '8:00 PM', hour24: 20, minute: 0 },
+];
+const MINUTE_STEPS = [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55];
 
 function pad(n: number): string {
   return String(n).padStart(2, '0');
@@ -55,12 +76,26 @@ function formatDisplay(val: string): string {
   }).format(date);
 }
 
+function to12Hour(hour24: number): { hour12: number; period: 'AM' | 'PM' } {
+  const period: 'AM' | 'PM' = hour24 >= 12 ? 'PM' : 'AM';
+  const mod = hour24 % 12;
+  return { hour12: mod === 0 ? 12 : mod, period };
+}
+
+function to24Hour(hour12: number, period: 'AM' | 'PM'): number {
+  if (period === 'AM') {
+    return hour12 === 12 ? 0 : hour12;
+  }
+  return hour12 === 12 ? 12 : hour12 + 12;
+}
+
 export function DateTimePicker({
   id,
   label,
   value,
   onChange,
   placeholder = 'Select date & time',
+  placement = 'down',
 }: DateTimePickerProps) {
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -93,10 +128,14 @@ export function DateTimePicker({
     return () => document.removeEventListener('mousedown', handleOutside);
   }, [open]);
 
-  const monthLabel = new Intl.DateTimeFormat(undefined, {
-    month: 'long',
-    year: 'numeric',
-  }).format(new Date(viewYear, viewMonth, 1));
+  const yearOptions = useMemo(() => {
+    const base = now.getFullYear();
+    const min = Math.min(base - 1, viewYear);
+    const max = Math.max(base + 10, viewYear);
+    const list: number[] = [];
+    for (let y = min; y <= max; y += 1) list.push(y);
+    return list;
+  }, [now, viewYear]);
 
   const calendarCells = useMemo(() => {
     const firstWeekday = new Date(viewYear, viewMonth, 1).getDay();
@@ -144,6 +183,10 @@ export function DateTimePicker({
   }
 
   const displayValue = formatDisplay(value);
+  const { hour12, period } = to12Hour(selectedHour);
+  const minuteList = MINUTE_STEPS.includes(selectedMinute)
+    ? MINUTE_STEPS
+    : [...MINUTE_STEPS, selectedMinute].sort((a, b) => a - b);
 
   return (
     <div ref={containerRef} className="relative">
@@ -188,31 +231,61 @@ export function DateTimePicker({
         <div
           role="dialog"
           aria-label={`${label} calendar`}
-          className="animate-auth-enter absolute left-0 top-full z-50 mt-2 w-80 rounded-3xl border border-[#D4E6DA] bg-[#FCFBF8] p-4 shadow-2xl shadow-[#063B2F]/15"
+          className={`animate-auth-enter absolute left-0 z-50 w-full min-w-[300px] max-w-[340px] rounded-3xl border border-[#C4E3CF] bg-[#FCFBF8] p-4 shadow-2xl shadow-[#063B2F]/20 ${
+            placement === 'up' ? 'bottom-full mb-2' : 'top-full mt-2'
+          }`}
         >
-          {/* Month / Year Navigation */}
-          <div className="mb-3 flex items-center justify-between">
+          {/* Month & Year Header */}
+          <div className="mb-3 flex items-center justify-between gap-2">
             <button
               type="button"
               onClick={prevMonth}
               aria-label="Previous month"
-              className="flex h-8 w-8 items-center justify-center rounded-full border border-[#DDD5C7] bg-white text-[#063B2F] transition hover:bg-[#EAF7EE]"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#DDD5C7] bg-white text-[#063B2F] transition hover:bg-[#EAF7EE]"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
-            <span className="text-xs font-bold text-[#063B2F]">{monthLabel}</span>
+
+            <div className="flex items-center gap-1.5">
+              <select
+                aria-label={`${label} month`}
+                value={viewMonth}
+                onChange={(e) => setViewMonth(Number(e.target.value))}
+                className="rounded-xl border border-[#DDD5C7] bg-white px-2 py-1 text-xs font-bold text-[#063B2F] focus:border-[#063B2F] focus:outline-none"
+              >
+                {MONTHS.map((mName, idx) => (
+                  <option key={mName} value={idx}>
+                    {mName}
+                  </option>
+                ))}
+              </select>
+
+              <select
+                aria-label={`${label} year`}
+                value={viewYear}
+                onChange={(e) => setViewYear(Number(e.target.value))}
+                className="rounded-xl border border-[#DDD5C7] bg-white px-2 py-1 font-mono text-xs font-bold text-[#063B2F] focus:border-[#063B2F] focus:outline-none"
+              >
+                {yearOptions.map((yr) => (
+                  <option key={yr} value={yr}>
+                    {yr}
+                  </option>
+                ))}
+              </select>
+            </div>
+
             <button
               type="button"
               onClick={nextMonth}
               aria-label="Next month"
-              className="flex h-8 w-8 items-center justify-center rounded-full border border-[#DDD5C7] bg-white text-[#063B2F] transition hover:bg-[#EAF7EE]"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#DDD5C7] bg-white text-[#063B2F] transition hover:bg-[#EAF7EE]"
             >
               <ChevronRight className="h-4 w-4" />
             </button>
           </div>
 
           {/* Weekday Headers */}
-          <div className="mb-1.5 grid grid-cols-7 text-center text-[10px] font-bold uppercase tracking-wider text-[#6B7E77]">
+          <div className="mb-1 grid grid-cols-7 text-center text-[10px] font-bold uppercase tracking-wider text-[#6B7E77]">
             {WEEKDAYS.map((wd) => (
               <span key={wd} className="py-1">
                 {wd}
@@ -242,7 +315,7 @@ export function DateTimePicker({
                     isSelected
                       ? 'bg-[#063B2F] text-[#C8F35B] shadow-sm'
                       : isToday
-                        ? 'border border-[#127A5A]/40 bg-[#EAF7EE] text-[#063B2F]'
+                        ? 'border border-[#127A5A]/45 bg-[#EAF7EE] text-[#063B2F]'
                         : 'text-[#1E4438] hover:bg-[#EAF7EE]'
                   }`}
                 >
@@ -252,21 +325,24 @@ export function DateTimePicker({
             })}
           </div>
 
-          {/* Custom Time Selector */}
-          <div className="mt-4 border-t border-[#EAE3D5] pt-3">
-            <div className="mb-2 flex items-center justify-between text-[11px] font-semibold text-[#1E4438]">
-              <span className="inline-flex items-center gap-1.5">
+          {/* Modern 12h AM/PM Time Selector */}
+          <div className="mt-4 rounded-2xl border border-[#E5DEC9] bg-[#F4EFE6]/70 p-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#063B2F]">
                 <Clock className="h-3.5 w-3.5 text-[#127A5A]" aria-hidden="true" />
                 Time
               </span>
-              <div className="flex items-center gap-1">
+
+              <div className="flex items-center gap-1.5">
                 <select
                   aria-label={`${label} hour`}
-                  value={selectedHour}
-                  onChange={(e) => handleTimeChange(Number(e.target.value), selectedMinute)}
-                  className="rounded-lg border border-[#DDD5C7] bg-white px-2 py-1 font-mono text-xs text-[#063B2F] focus:border-[#063B2F] focus:outline-none"
+                  value={hour12}
+                  onChange={(e) =>
+                    handleTimeChange(to24Hour(Number(e.target.value), period), selectedMinute)
+                  }
+                  className="rounded-xl border border-[#DDD5C7] bg-white px-2 py-1 font-mono text-xs font-bold text-[#063B2F] focus:border-[#063B2F] focus:outline-none"
                 >
-                  {Array.from({ length: 24 }, (_, h) => (
+                  {[12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((h) => (
                     <option key={h} value={h}>
                       {pad(h)}
                     </option>
@@ -277,44 +353,62 @@ export function DateTimePicker({
                   aria-label={`${label} minute`}
                   value={selectedMinute}
                   onChange={(e) => handleTimeChange(selectedHour, Number(e.target.value))}
-                  className="rounded-lg border border-[#DDD5C7] bg-white px-2 py-1 font-mono text-xs text-[#063B2F] focus:border-[#063B2F] focus:outline-none"
+                  className="rounded-xl border border-[#DDD5C7] bg-white px-2 py-1 font-mono text-xs font-bold text-[#063B2F] focus:border-[#063B2F] focus:outline-none"
                 >
-                  {[0, 15, 30, 45].map((m) => (
+                  {minuteList.map((m) => (
                     <option key={m} value={m}>
                       {pad(m)}
                     </option>
                   ))}
                 </select>
+
+                {/* AM / PM Segmented Pill */}
+                <div className="inline-flex rounded-xl border border-[#DDD5C7] bg-white p-0.5">
+                  {(['AM', 'PM'] as const).map((p) => {
+                    const active = period === p;
+                    return (
+                      <button
+                        key={p}
+                        type="button"
+                        onClick={() => handleTimeChange(to24Hour(hour12, p), selectedMinute)}
+                        className={`rounded-lg px-2 py-0.5 text-[10px] font-bold transition ${
+                          active
+                            ? 'bg-[#063B2F] text-[#C8F35B]'
+                            : 'text-[#5A7269] hover:text-[#063B2F]'
+                        }`}
+                      >
+                        {p}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
             </div>
 
-            {/* Quick Time Chips */}
-            <div className="flex flex-wrap gap-1.5">
+            {/* Quick Time Presets */}
+            <div className="mt-2.5 flex flex-wrap gap-1.5">
               {QUICK_TIMES.map((qt) => {
-                const [hStr, mStr] = qt.split(':');
-                const h = Number(hStr);
-                const m = Number(mStr);
-                const active = selectedHour === h && selectedMinute === m;
+                const active = selectedHour === qt.hour24 && selectedMinute === qt.minute;
                 return (
                   <button
-                    key={qt}
+                    key={qt.label}
                     type="button"
-                    onClick={() => handleTimeChange(h, m)}
+                    onClick={() => handleTimeChange(qt.hour24, qt.minute)}
                     className={`rounded-full px-2.5 py-1 font-mono text-[10px] font-semibold transition ${
                       active
                         ? 'bg-[#063B2F] text-[#C8F35B]'
                         : 'border border-[#DDD5C7] bg-white text-[#376153] hover:bg-[#EAF7EE]'
                     }`}
                   >
-                    {qt}
+                    {qt.label}
                   </button>
                 );
               })}
             </div>
           </div>
 
-          {/* Popover Footer Actions */}
-          <div className="mt-4 flex items-center justify-between border-t border-[#EAE3D5] pt-3">
+          {/* Footer Actions */}
+          <div className="mt-3.5 flex items-center justify-between pt-1">
             <button
               type="button"
               onClick={() => {
@@ -325,7 +419,7 @@ export function DateTimePicker({
                 setSelectedMinute(0);
                 commitDateTime(n.getFullYear(), n.getMonth(), n.getDate(), n.getHours(), 0);
               }}
-              className="text-xs font-semibold text-[#127A5A] hover:underline"
+              className="rounded-full px-2.5 py-1 text-xs font-semibold text-[#127A5A] hover:bg-[#EAF7EE]"
             >
               Today
             </button>
@@ -333,7 +427,7 @@ export function DateTimePicker({
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="inline-flex items-center gap-1 rounded-full bg-[#063B2F] px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-[#084D3E]"
+              className="inline-flex items-center gap-1 rounded-full bg-[#063B2F] px-4 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:bg-[#084D3E]"
             >
               <Check className="h-3.5 w-3.5 text-[#C8F35B]" aria-hidden="true" />
               <span>Done</span>
