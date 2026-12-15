@@ -20,7 +20,7 @@ export function getApiBaseUrl(): string {
   return (
     configured && configured.trim()
       ? configured.trim()
-      : 'https://eventticketbooking-4.onrender.com'
+      : 'https://eventticketbooking-2.onrender.com'
   ).replace(/\/+$/, '');
 }
 

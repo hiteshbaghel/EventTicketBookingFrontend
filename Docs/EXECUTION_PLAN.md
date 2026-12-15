@@ -6,11 +6,11 @@
 
 ## 1. Purpose & Current Setup Status
 
-This repository hosts the standalone **React + Vite + Tailwind CSS + TypeScript** frontend for the **Event Ticket Booking System (ETB)** talking to the Spring Boot backend (`https://eventticketbooking-4.onrender.com`, configurable via `VITE_API_BASE_URL`).
+This repository hosts the standalone **React + Vite + Tailwind CSS + TypeScript** frontend for the **Event Ticket Booking System (ETB)** talking to the Spring Boot backend (`https://eventticketbooking-2.onrender.com`, configurable via `VITE_API_BASE_URL`).
 
 > **Source Code Repositories & Cloud Stack**
 > - **Frontend Repository:** [hiteshbaghel/EventTicketBookingFrontend](https://github.com/hiteshbaghel/EventTicketBookingFrontend) — React + Vite + Tailwind CSS + TypeScript (deployed on **Vercel**)
-> - **Backend Repository:** [hiteshbaghel/EventTicketBooking](https://github.com/hiteshbaghel/EventTicketBooking) — Spring Boot REST API (deployed on **Render** at `https://eventticketbooking-4.onrender.com`)
+> - **Backend Repository:** [hiteshbaghel/EventTicketBooking](https://github.com/hiteshbaghel/EventTicketBooking) — Spring Boot REST API (deployed on **Render** at `https://eventticketbooking-2.onrender.com`)
 > - **Database:** **AWS RDS PostgreSQL** connected over the internet with **SSL Required (`sslmode=require`)**
 
 ### Already Scaffolded & Ready to Test
@@ -31,7 +31,7 @@ This repository hosts the standalone **React + Vite + Tailwind CSS + TypeScript*
 ### 2.1 Global Transport & Data Rules
 | Rule | Specification |
 | --- | --- |
-| Base URL | `VITE_API_BASE_URL` (default `https://eventticketbooking-4.onrender.com`, no trailing slash) |
+| Base URL | `VITE_API_BASE_URL` (default `https://eventticketbooking-2.onrender.com`, no trailing slash) |
 | CORS Origin | Configured `ALLOWED_ORIGINS` (`GET`, `POST`, `PUT`, `DELETE`, `OPTIONS`) |
 | Auth Header | `Authorization: Bearer <jwt-token>` (required on 10/12 endpoints; omitted on `register`/`login`) |
 | Correlation Header | Request: `X-Request-Id` (optional, max 40 chars); Response: always echoes `X-Request-Id` |
@@ -110,7 +110,7 @@ sequenceDiagram
 ### Phase 0 — Project Setup & API Test Harness (`DONE`)
 - [x] Initialize React 19 + Vite 6 + Tailwind v4 + TypeScript + React Router + Vitest + RTL.
 - [x] Implement `src/api/types.ts`, `src/api/client.ts`, `src/api/traceStore.ts`, `src/api/auth.ts`, `src/api/events.ts`, `src/api/bookings.ts`.
-- [x] Build interactive **API Request & Response Tester** (`src/features/api-tester/ApiTesterPage.tsx`) to test all 12 endpoints + live E2E flow directly against `https://eventticketbooking-4.onrender.com`.
+- [x] Build interactive **API Request & Response Tester** (`src/features/api-tester/ApiTesterPage.tsx`) to test all 12 endpoints + live E2E flow directly against `https://eventticketbooking-2.onrender.com`.
 - [x] Verify unit tests (`src/api/client.test.ts`, `src/features/api-tester/ApiTesterPage.test.tsx`) & production build.
 
 ### Phase 1 — Auth Context, Protected Routes & Auth Pages

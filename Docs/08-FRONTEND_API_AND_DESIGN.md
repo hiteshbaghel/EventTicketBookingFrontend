@@ -5,14 +5,14 @@ This document is the complete reference for building the standalone **React + Vi
 > **Repositories & Live API**
 > - **Frontend Repository:** [hiteshbaghel/EventTicketBookingFrontend](https://github.com/hiteshbaghel/EventTicketBookingFrontend)
 > - **Backend Repository:** [hiteshbaghel/EventTicketBooking](https://github.com/hiteshbaghel/EventTicketBooking)
-> - **Deployed Backend URL:** `https://eventticketbooking-4.onrender.com`
+> - **Deployed Backend URL:** `https://eventticketbooking-2.onrender.com`
 
 ---
 
 ## 1. Base Setup & Conventions
 
-- **Deployed Backend Base URL:** `https://eventticketbooking-4.onrender.com`
-- **Frontend Env Variable:** `VITE_API_BASE_URL` (default `https://eventticketbooking-4.onrender.com`; no trailing slash)
+- **Deployed Backend Base URL:** `https://eventticketbooking-2.onrender.com`
+- **Frontend Env Variable:** `VITE_API_BASE_URL` (default `https://eventticketbooking-2.onrender.com`; no trailing slash)
 - **Allowed Origin (CORS):** Backend allows configured `ALLOWED_ORIGINS` for the frontend origin.
   - Allowed CORS methods: `GET`, `POST`, `PUT`, `DELETE`, `OPTIONS`
   - Allowed CORS headers: `Authorization`, `Content-Type`, `X-Request-Id`
@@ -346,7 +346,7 @@ frontend/
   index.html
   package.json
   vite.config.ts
-  .env.example              # VITE_API_BASE_URL=https://eventticketbooking-4.onrender.com
+  .env.example              # VITE_API_BASE_URL=https://eventticketbooking-2.onrender.com
   src/
     api/
       client.ts             # fetch/axios wrapper: base URL, Bearer token, X-Request-Id, ApiError parsing, 401 handling

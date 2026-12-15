@@ -124,6 +124,6 @@ describe('apiRequest & client contract', () => {
   });
 
   it('uses deployed Render backend URL as default base URL without trailing slash', () => {
-    expect(getApiBaseUrl()).toBe('https://eventticketbooking-4.onrender.com');
+    expect(getApiBaseUrl()).toBe('https://eventticketbooking-2.onrender.com');
   });
 });

@@ -5,7 +5,7 @@ A modern, responsive **React + Vite + Tailwind CSS v4 + TypeScript** single-page
 > **Source Code Repositories & Live API**
 > - **Frontend Repository:** [hiteshbaghel/EventTicketBookingFrontend](https://github.com/hiteshbaghel/EventTicketBookingFrontend)
 > - **Backend Repository:** [hiteshbaghel/EventTicketBooking](https://github.com/hiteshbaghel/EventTicketBooking)
-> - **Deployed Backend API:** `https://eventticketbooking-4.onrender.com`
+> - **Deployed Backend API:** `https://eventticketbooking-2.onrender.com`
 
 ---
 
@@ -16,7 +16,7 @@ This project is architected as a decoupled, multi-cloud full-stack system with e
 | Layer | Technology Stack | Cloud Hosting | Security & Connectivity |
 | --- | --- | --- | --- |
 | **Frontend (SPA)** | React 19, Vite 6, TypeScript, Tailwind CSS v4, React Router v7, Vitest & RTL | **Vercel** | Served over HTTPS; communicates with backend via `VITE_API_BASE_URL` with CORS + `Authorization: Bearer <jwt>` + `X-Request-Id` tracing |
-| **Backend (REST API)** | Java, Spring Boot (`com.hitesh.tickets`), Spring Security, JWT | **Render** (`https://eventticketbooking-4.onrender.com`) | HTTPS endpoints, stateless JWT authentication, `USER` / `ADMIN` RBAC, strict input validation, and uniform `ApiError` responses |
+| **Backend (REST API)** | Java, Spring Boot (`com.hitesh.tickets`), Spring Security, JWT | **Render** (`https://eventticketbooking-2.onrender.com`) | HTTPS endpoints, stateless JWT authentication, `USER` / `ADMIN` RBAC, strict input validation, and uniform `ApiError` responses |
 | **Database** | PostgreSQL | **AWS RDS (PostgreSQL)** | Encrypted data sharing over the internet using **AWS RDS SSL Required (`sslmode=require`)** |
 
 ```mermaid
@@ -95,7 +95,7 @@ ETB-Frontend/
 ## Local Setup & Running
 
 ### 1. Backend Prerequisite
-The frontend connects to the deployed **ETB Spring Boot backend** ([hiteshbaghel/EventTicketBooking](https://github.com/hiteshbaghel/EventTicketBooking)) at `https://eventticketbooking-4.onrender.com` (configurable via `VITE_API_BASE_URL` with CORS enabled for your frontend origin; see [Docs/08-FRONTEND_API_AND_DESIGN.md](./Docs/08-FRONTEND_API_AND_DESIGN.md)).
+The frontend connects to the deployed **ETB Spring Boot backend** ([hiteshbaghel/EventTicketBooking](https://github.com/hiteshbaghel/EventTicketBooking)) at `https://eventticketbooking-2.onrender.com` (configurable via `VITE_API_BASE_URL` with CORS enabled for your frontend origin; see [Docs/08-FRONTEND_API_AND_DESIGN.md](./Docs/08-FRONTEND_API_AND_DESIGN.md)).
 
 ### 2. Frontend Setup
 ```bash
@@ -106,7 +106,7 @@ cd EventTicketBookingFrontend
 # 2. Install dependencies (Node.js 20+ and npm 10+ recommended)
 npm install
 
-# 3. Configure environment variables (defaults to https://eventticketbooking-4.onrender.com)
+# 3. Configure environment variables (defaults to https://eventticketbooking-2.onrender.com)
 cp .env.example .env
 
 # 4. Start the Vite development server (port 5173)
