@@ -7,6 +7,11 @@ A modern, responsive **React + Vite + Tailwind CSS v4 + TypeScript** single-page
 > - **Backend Repository:** [hiteshbaghel/EventTicketBooking](https://github.com/hiteshbaghel/EventTicketBooking)
 > - **Deployed Backend API:** `https://eventticketbooking-2.onrender.com`
 
+> **Admin Credentials (For Incubyte Review Team — Verify `/admin` Dashboard)**
+> - **Admin Email:** `hiteshbaghel03@gmail.com`
+> - **Admin Password:** `Hitesh123`
+> - Sign in at `/login` (or the Home Page auth card) to access the **Admin Console (`/admin`)** for creating, updating, adding seats, and deleting events. Standard users can register directly via `/register`.
+
 ---
 
 ## Cloud Architecture & Tech Stack
